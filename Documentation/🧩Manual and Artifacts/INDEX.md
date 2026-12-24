@@ -8,6 +8,7 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — DATATYPE.soundfx.UCS |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.DATATYPE.soundfx.UCS — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — DATATYPE.soundfx.UCS |
 | [ucs_signature_spec.md](ucs_signature_spec.md) | UCS Acoustic Signature Specification (v1) |
 <!-- /wiki:index -->
