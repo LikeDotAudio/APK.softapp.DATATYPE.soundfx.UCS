@@ -20,7 +20,7 @@ A data repo: JSON other code reads, plus three Python scripts that check and cal
 
 ## Who reads it
 
-- **`PROCESSOR.SampleAnalyzer/build.rs`** splices `categories/*.json` plus the overlay into one array in `OUT_DIR`; `src/NameSorting/ucs.rs` embeds it with `include_str!` and scores every sound: gates first, then a weighted Gaussian over the priors (`signal_likelihood()`; a `log` prior compares `ln x` with `ln mean` over `ln deviation`). A change here re-runs the build and restamps the analyzer version, so older `.PEAK` sidecars go stale.
+- **`PROCESSOR.SampleAnalyzer/SRC/core/build.rs`** splices `categories/*.json` plus the overlay into one array in `OUT_DIR`; `SRC/core/src/NameSorting/ucs.rs` embeds it with `include_str!` and scores every sound: gates first, then a weighted Gaussian over the priors (`signal_likelihood()`; a `log` prior compares `ln x` with `ln mean` over `ln deviation`). A change here re-runs the build and restamps the analyzer version, so older `.PEAK` sidecars go stale.
 - **`SCANALYZER.Like.audio/Web_Front/scripts/gen-ucs-synonyms.mjs`** generates the front end's `src/ucsSynonyms.json` from the same files.
 
 ## The scripts

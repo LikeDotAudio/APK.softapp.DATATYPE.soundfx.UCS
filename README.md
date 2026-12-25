@@ -47,9 +47,9 @@ signatures against FSD50K". The scripts' docstrings cite both by those paths.
 
 **Who reads it**
 
-- `Softapps/PROCESSOR/PROCESSOR.SampleAnalyzer/build.rs` reads `../../DATATYPE/DATATYPE.soundfx.UCS/categories/*.json`
+- `Softapps/PROCESSOR/PROCESSOR.SampleAnalyzer/SRC/core/build.rs` reads `../../DATATYPE/DATATYPE.soundfx.UCS/categories/*.json`
   and `producer_synonyms.json`, merges the overlay, minifies, and embeds the result
-  (`include_str!` in `src/NameSorting/ucs.rs`). Changing a category file re-runs the build and
+  (`include_str!` in `SRC/core/src/NameSorting/ucs.rs`). Changing a category file re-runs the build and
   restamps the analyzer version, which invalidates older `.PEAK` sidecars. A category file
   may opt out of matching with `"matchable": false`; none does today.
 - `Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/scripts/gen-ucs-synonyms.mjs`
@@ -102,7 +102,7 @@ pointer here.
 **As a cargo dependency**: the repo root is the package `apk-ucs-bundle` (`Cargo.toml`,
 `links = "apk_ucs"`). It compiles nothing; its `build.rs` prints `cargo:dir=<this folder>`, which
 cargo hands to a direct dependent's build script as `DEP_APK_UCS_DIR`. A consumer pins it by git
-`rev` (PROCESSOR.SampleAnalyzer's build.rs reads `DEP_APK_UCS_DIR`), so it builds standalone
+`rev` (PROCESSOR.SampleAnalyzer's SRC/core/build.rs reads `DEP_APK_UCS_DIR`), so it builds standalone
 without `APK_UCS_DIR` or the sibling folder.
 
 **Check** (the single local command; the root CI verifies nothing on purpose):
@@ -119,7 +119,7 @@ rewrite adds a line there in the same commit.
 
 - **One source of truth, compiled in.** The analyzer used to carry its own copy of the taxonomy
   and it drifted; `build.rs` now splices these files into the binary so the scorer and the
-  taxonomy cannot disagree (`PROCESSOR.SampleAnalyzer/build.rs`, header).
+  taxonomy cannot disagree (`PROCESSOR.SampleAnalyzer/SRC/core/build.rs`, header).
 - **The vendored standard stays pristine.** Producer words are an overlay
   (`producer_synonyms.json`) merged at build time, not edits to the UCS files
   (`build.rs`, overlay comment).
@@ -137,6 +137,13 @@ rewrite adds a line there in the same commit.
 - **Closed vocabularies, written once, checked by a machine.** Features, morphologies, tiers
   and the log axis are `signature_vocabulary.json`; the validator and both calibrators import it
   through `ucs_vocab.py`, and `validate_signatures.py` refuses anything outside it.
+
+## Manual, contracts and character
+
+- [Operator manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md)
+- [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
